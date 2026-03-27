@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Nossa História ❤️</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="start" class="container">
+    <h1>Feliz Aniversário ❤️</h1>
+    <button onclick="start()">Começar</button>
+</div>
+
+<div class="slide">
+    <h1>Quando tudo começou...</h1>
+    <p>O dia que mudou minha vida 💙</p>
+    <img src="1.jpeg">
+    <button class="next" onclick="nextSlide()">→</button>
+</div>
+
+<div class="slide">
+    <h1>Nossos momentos</h1>
+    <p>Cada risada, cada abraço...</p>
+    <img src="2.jpeg">
+    <button class="next" onclick="nextSlide()">→</button>
+</div>
+
+<div class="slide">
+    <h1>Você é tudo pra mim</h1>
+    <p>Sou muito feliz ao seu lado ❤️</p>
+    <img src="3.jpeg">
+    <button class="next" onclick="nextSlide()">→</button>
+</div>
+
+<div class="slide">
+    <h1>Uma coisa que você precisa saber...</h1>
+    <p>
+        Oi, amor, sou eu aqui. Espero que você saiba que eu não sou muito bom com palavras, mas eu queria dizer que, desde que você realmente entrou na minha vida, eu virei uma pessoa melhor. Você mudou minha vida inteira, meu jeito de pensar e até tristeza eu não sinto mais. Só estou passando aqui para te dizer que eu te amo, minha princesinha.  ❤️
+    </p>
+    <button class="next" onclick="nextSlide()">→</button>
+</div>
+
+<div class="slide">
+    <h1>Feliz Aniversário ❤️</h1>
+    <p>Eu te amo muito!</p>
+</div>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function start() {
+    document.getElementById("start").style.display = "none";
+    slides[0].classList.add("active");
+}
+
+function nextSlide() {
+    slides[current].classList.remove("active");
+    current++;
+
+    if (current < slides.length) {
+        slides[current].classList.add("active");
+    }
+
+    // esconder botão no último slide
+    if (current === slides.length - 1) {
+        let btns = document.querySelectorAll(".next");
+        btns.forEach(btn => btn.style.display = "none");
+    }
+}
+</script>
+
+</body>
+</html>
